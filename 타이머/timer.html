@@ -1,0 +1,126 @@
+<!Doctype html>
+<html lang="KO">
+<head>
+	<title>공부용 타이머</title>
+	<meta charset="UTF-8">
+</head>
+<body>
+	<p id="q"style="font-size:50px;">00:00.00</p>
+	<button class="b" id="b">시작하기</button>
+
+
+<style>/*버튼 디자인*/
+	.b {padding:20px;width:200px;height:100px;font-size:35px;background-color:orange;}
+	.b:hover {transform:scale(1.1)}
+	.b:active {transform:scale(0.85);background-color:red;}
+</style>
+
+<script>
+	document.getElementById("b").onclick = function()
+	{document.getElementById("q").innerText="시작!"};
+
+
+
+</script>
+
+<script>//타이머 버튼 누르면 작동//
+	
+	let t = 0;
+	let timer = null;
+	let b = document.getElementById("b");
+	b.onclick = function () {
+	
+	if (b.innerText === "시작하기"){
+	timer = setInterval(function () {
+	t++;
+
+	let m = Math.floor(t /6000);
+	let s  = Math.floor(t % 6000/100);
+	let ms = t % 100;
+	document.getElementById("q").innerText =
+	String(m).padStart(2, "0")+ ":" + String(s).padStart(2,"0")+"."+String(ms).padStart(2,"0")
+	},10);b.innerText="정지";
+	/*정지 버튼*/
+	}else if( b.innerText==="정지") {
+	clearInterval(timer);
+	timer = null;
+	b. innerText = "시작하기";
+	}
+	};
+
+
+</script>
+	<p id="rshow">⨈⨈⨈⨈⨈⨈⨈⨈⨈__</p>
+<div style= "text-align:right;">
+	<p style="padding:5px;font-size:30px">음악</p>
+	<button class=a id="up">+</button><br>
+	<button class=a id="bb">|></button><br>
+	<button class=a id="down">-</button>
+</div>
+
+<style>
+	.a {font-size:35px;width:50px;height:50px;background-color:orange;margin:10px;}
+	.a:active {transform:scale(0.8)}
+
+
+
+</style>
+<audio id="bgm" src="고요한 찻잔 위로.mp3" loop ></audio>
+<script>
+	let up = document.getElementById("up")
+	let down = document.getElementById("down")
+	rshow = document.getElementById("rshow")
+	let bgm = document.getElementById("bgm");
+	
+	let show = "⨈⨈⨈⨈⨈⨈⨈⨈⨈"
+	bgm.volume=0.9
+	let bb = document.getElementById("bb")
+	bb.onclick = function(){if (bb. innerText==="|>"){
+	bgm.play();bb. innerText="||"}else if( bb.innerText==="||") {
+	bgm.pause();bb. innerText="|>"};}
+	function updateVolume() {
+	let pe = Math.round(20*bgm.volume);
+	if (
+	pe===0){let show="__"}
+	else if(pe ===1){show="⫽";}
+	else if(pe ===2){show="⨈";}
+	else if(pe ===3){show="⨈⫽";}
+	else if(pe ===4){show="⨈⨈";}
+	else if(pe ===5){show="⨈⨈⫽";}
+	else if(pe ===6){show="⨈⨈⨈";}
+	else if(pe ===7){show="⨈⨈⨈⫽";}
+	else if(pe ===8){show="⨈⨈⨈⨈";}
+	else if(pe ===9){show="⨈⨈⨈⨈⫽";}
+	else if(pe ===10){show="⨈⨈⨈⨈⨈";}
+	else if(pe ===11){show="⨈⨈⨈⨈⨈⫽";}
+	else if(pe ===12){show="⨈⨈⨈⨈⨈⨈";}
+	else if(pe ===13){show="⨈⨈⨈⨈⨈⨈⫽";}
+	else if(pe ===14){show="⨈⨈⨈⨈⨈⨈⨈";}
+	else if(pe ===15){show="⨈⨈⨈⨈⨈⨈⨈⫽";}
+	else if(pe ===16){show="⨈⨈⨈⨈⨈⨈⨈⨈";}	
+	else if(pe ===17){show="⨈⨈⨈⨈⨈⨈⨈⨈⫽";}
+	else if(pe ===18){show="⨈⨈⨈⨈⨈⨈⨈⨈⨈";}
+	else if(pe ===19){show="⨈⨈⨈⨈⨈⨈⨈⨈⨈⫽";}
+	else if(pe ===20){show="⨈⨈⨈⨈⨈⨈⨈⨈⨈⨈";}
+
+	
+	rshow.innerText = show.padEnd(10,"__");
+	}
+	
+	up.onclick = function(){bgm.volume+=0.05;updateVolume();}
+	down.onclick = function(){bgm.volume-=0.05;updateVolume();}
+	
+	</script>
+	
+	
+
+
+<div style="font-size:11px;text-align:bottom">
+<p>designed by 234412woo</p>
+</div>
+
+
+
+
+</body>
+</html>
